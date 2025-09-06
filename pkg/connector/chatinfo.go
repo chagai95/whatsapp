@@ -16,7 +16,6 @@ import (
 	"maunium.net/go/mautrix/bridgev2/database"
 	"maunium.net/go/mautrix/bridgev2/networkid"
 	"maunium.net/go/mautrix/event"
-
 	"go.mau.fi/mautrix-whatsapp/pkg/connector/wadb"
 	"go.mau.fi/mautrix-whatsapp/pkg/waid"
 )
@@ -293,6 +292,18 @@ func (wa *WhatsAppClient) wrapGroupInfo(ctx context.Context, info *types.GroupIn
 		} else {
 			member.PowerLevel = ptr.Ptr(defaultPL)
 		}
+
+		// Auto-promote the Matrix user if they're a bridge admin
+		if wa.Main.Config.AutoAdminForBridgeAdmins && wa.UserLogin != nil {
+			if wa.Main.Bridge.Config.Permissions.IsAdmin(wa.UserLogin.UserMXID) {
+				// Find and update the Matrix user's entry (empty string key)
+				if member, exists := wrapped.Members.MemberMap[""]; exists {
+					member.PowerLevel = ptr.Ptr(adminPL)
+					wrapped.Members.MemberMap[""] = member
+				}
+			}
+		}
+
 		member.MemberEventExtra = map[string]any{
 			"com.beeper.exclude_from_timeline": true,
 		}

@@ -72,6 +72,8 @@ type Config struct {
 	} `yaml:"history_sync"`
 
 	displaynameTemplate *template.Template `yaml:"-"`
+
+	AutoAdminForBridgeAdmins bool `yaml:"auto_admin_for_bridge_admins"`
 }
 
 type umConfig Config

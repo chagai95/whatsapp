@@ -115,3 +115,6 @@ history_sync:
         request_local_time: 120
         # Maximum number of media request responses to handle in parallel per user.
         max_async_handle: 2
+
+# Automatically grant admin permissions to bridge admins in rooms
+auto_admin_for_bridge_admins: false
